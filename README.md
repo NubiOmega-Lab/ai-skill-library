@@ -1,6 +1,6 @@
 # AI Skill Library
 
-Perpustakaan web untuk **111 skill AI agent** — karya **Nuvio Azka x Davians**.
+Perpustakaan web untuk **111 skill AI agent** — **Nuvio Azka - Davians**.
 Setiap skill punya repository privat sendiri (`skill-<slug>`) di akun
 [NubiOmega-Lab](https://github.com/NubiOmega-Lab); repo ini adalah katalognya:
 satu halaman web untuk mencari, memfilter berdasarkan kategori penggunaan,
@@ -69,8 +69,8 @@ ditandai `category_source: "sementara"` di `data/skills.json`.
   jadi tombol Repository memerlukan akses/login akun pemilik.
 - Skill yang berasal dari repository GitHub orang lain mencantumkan sumber
   upstream-nya di README repo masing-masing, lengkap dengan `ORIGIN.md` dan
-  lisensi asalnya. Skill Kantor YT adalah karya Nuvio sendiri.
+  lisensi asalnya. Skill Kantor YT adalah milik Nuvio sendiri.
 - Pola katalog (kotak cari + `KATALOG.md` + `manifest.csv`) terinspirasi
   katalog arsip perpustakaan pribadi Nuvio.
 
-AI Skill Library — karya **Nuvio Azka x Davians**.
+AI Skill Library — **Nuvio Azka - Davians**.

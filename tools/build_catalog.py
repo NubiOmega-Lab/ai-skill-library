@@ -80,6 +80,8 @@ def main():
         sys.exit(f"Audit CSV tidak ditemukan: {audit} (pakai --audit PATH)")
     klas_path = pathlib.Path(args.klasifikasi) if args.klasifikasi else audit.parent / "klasifikasi-skill.csv"
     klas = load_classification(klas_path)
+    desk_path = ROOT / "data" / "deskripsi-id.json"
+    desk_id = json.loads(desk_path.read_text(encoding="utf-8")) if desk_path.exists() else {}
 
     skills = []
     with open(audit, newline="", encoding="utf-8-sig") as f:
@@ -97,12 +99,13 @@ def main():
             skills.append({
                 "name": name, "slug": slug, "repo": f"skill-{slug}",
                 "repo_url": f"https://github.com/{OWNER}/skill-{slug}",
-                "description": (r.get("fm_description") or "").strip(),
+                "description": desk_id.get(name, (r.get("fm_description") or "").strip()),
+                "description_original": (r.get("fm_description") or "").strip(),
                 "category": category, "subcategory": subcategory,
                 "category_source": cat_source,
                 "license": r["lisensi"].strip(),
                 "publish_status": r["status_publish"].strip(),
-                "source_repo": "Kantor YT (karya Nuvio)" if is_own else source,
+                "source_repo": "Kantor YT (milik Nuvio)" if is_own else source,
                 "source_url": "" if is_own else f"https://github.com/{source}",
                 "source_commit": (r.get("commit_sumber") or "").strip(),
                 "group": r["grup"].strip(),
@@ -129,7 +132,7 @@ def main():
     for s in skills:
         cats.setdefault(s["category"], []).append(s)
     lines = ["# Katalog AI Skill Library", "",
-             "Karya **Nuvio Azka x Davians** — satu repository privat per skill, "
+             "**Nuvio Azka - Davians** — satu repository privat per skill, "
              "terkelompok berdasarkan kategori penggunaan.", "",
              f"Total **{len(skills)} skill** dalam **{len(cats)} kategori**.", ""]
     for cat in sorted(cats, key=str.lower):
