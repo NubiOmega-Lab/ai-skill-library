@@ -53,10 +53,19 @@ ditandai `category_source: "sementara"` di `data/skills.json`.
 
 ## Catatan
 
-- Semua repo skill sementara **privat**. GitHub Pages untuk repository
-  privat membutuhkan paket berbayar, jadi untuk sekarang web library dibuka
-  lokal dari `index.html`; bila repo dijadikan publik, halaman ini siap
-  diterbitkan apa adanya lewat GitHub Pages.
+- Repo skill sementara **privat**. Web library ini disiapkan **Pages-ready**
+  untuk server GitHub Pages: `index.html` di root, file `.nojekyll`, semua
+  aset relatif dan data tertanam tanpa dependensi server.
+- Mengaktifkan GitHub Pages: buka repo di GitHub → **Settings → Pages →
+  Build and deployment → Deploy from a branch → Branch: `main`, folder
+  `/ (root)` → Save**. URL hasilnya:
+  https://nubiomega-lab.github.io/ai-skill-library/
+- Catatan visibilitas: GitHub Pages dari repository privat membutuhkan
+  paket berbayar (Pro/Team/Enterprise); di paket gratis repo library harus
+  publik agar Pages bisa aktif. Katalog ini hanya memuat metadata skill
+  (nama, deskripsi, kategori, lisensi, sumber) — isi skill tetap di repo
+  privat masing-masing. Keputusan publik khusus katalog vs tetap privat
+  ada di Nuvio.
 - Skill yang berasal dari repository GitHub orang lain mencantumkan sumber
   upstream-nya di README repo masing-masing, lengkap dengan `ORIGIN.md` dan
   lisensi asalnya. Skill Kantor YT adalah karya Nuvio sendiri.
