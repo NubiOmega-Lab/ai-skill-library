@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Skill Library — karya Nuvio Azka x Davians</title>
+<style>
+:root{--bg:#0f1117;--card:#1a1e2a;--text:#e8eaf2;--muted:#9aa3b8;--accent:#f5b942;--border:#2a3044;--chip:#232839}
+@media (prefers-color-scheme:light){:root{--bg:#f4f5f9;--card:#ffffff;--text:#171a24;--muted:#5a6278;--accent:#b97d10;--border:#dde1ec;--chip:#eef0f7}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:2.2rem 1.2rem 1.2rem;text-align:center}
+h1{margin:0;font-size:2rem}h1 .accent{color:var(--accent)}
+.sub{color:var(--muted);margin:.4rem 0 1.2rem}
+.stats{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.7rem 1.2rem;min-width:120px}
+.stat b{display:block;font-size:1.4rem;color:var(--accent)}.stat span{color:var(--muted);font-size:.82rem}
+.controls{max-width:1200px;margin:1.4rem auto;padding:0 1.2rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.controls input,.controls select{flex:1 1 180px;padding:.65rem .8rem;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.95rem}
+.controls input[type=search]{flex:2 1 260px}
+#count{max-width:1200px;margin:0 auto;padding:0 1.2rem;color:var(--muted);font-size:.9rem}
+.grid{max-width:1200px;margin:1rem auto 3rem;padding:0 1.2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.55rem}
+.card h2{margin:0;font-size:1.08rem;word-break:break-word}
+.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45;flex:1}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:.15rem .6rem;font-size:.75rem;color:var(--muted)}
+.chip.cat{color:var(--accent);border-color:var(--accent)}
+.meta{font-size:.8rem;color:var(--muted)}
+.actions{display:flex;gap:.5rem}
+.btn{flex:1;text-align:center;padding:.55rem;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;font-size:.88rem;text-decoration:none}
+.btn.primary{background:var(--accent);color:#171a24;border-color:var(--accent);font-weight:600}
+footer{text-align:center;color:var(--muted);padding:1.5rem;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI <span class="accent">Skill Library</span></h1>
+  <p class="sub">Perpustakaan skill AI agent — karya <b>Nuvio Azka x Davians</b> · satu repository privat per skill</p>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="controls">
+  <input type="search" id="q" placeholder="Cari nama, deskripsi, atau sumber skill…" aria-label="Cari skill">
+  <select id="fcat" aria-label="Filter kategori penggunaan"></select>
+  <select id="fstatus" aria-label="Filter status lisensi"></select>
+  <select id="fsource" aria-label="Filter sumber"></select>
+  <select id="sort" aria-label="Urutkan">
+    <option value="name">Urut: Nama A–Z</option>
+    <option value="category">Urut: Kategori</option>
+    <option value="bytes">Urut: Ukuran terbesar</option>
+  </select>
+</div>
+<p id="count"></p>
+<main class="grid" id="grid"></main>
+<footer>AI Skill Library — karya Nuvio Azka x Davians · Skill dari repo orang lain mencantumkan sumber upstream di README repo masing-masing.</footer>
+<script>
+const SKILLS = /*__SKILLS_JSON__*/[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtKB=b=>b>=1048576?(b/1048576).toFixed(2)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+function fillSelect(el,label,vals){el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("")}
+const uniq=k=>[...new Set(SKILLS.map(s=>s[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"id"));
+fillSelect($("fcat"),"Semua kategori penggunaan",uniq("category"));
+fillSelect($("fstatus"),"Semua status lisensi",uniq("publish_status"));
+fillSelect($("fsource"),"Semua sumber",uniq("source_repo"));
+const siap=SKILLS.filter(s=>s.publish_status.startsWith("Siap publik")).length;
+$("stats").innerHTML=[[SKILLS.length,"Total skill"],[uniq("category").length,"Kategori penggunaan"],[siap,"Siap publik (atribusi)"],[SKILLS.length-siap,"Privat / bersyarat"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+function render(){
+  const q=$("q").value.trim().toLowerCase(),cat=$("fcat").value,st=$("fstatus").value,src=$("fsource").value,sort=$("sort").value;
+  let list=SKILLS.filter(s=>(!cat||s.category===cat)&&(!st||s.publish_status===st)&&(!src||s.source_repo===src)&&(!q||(s.name+" "+s.description+" "+s.source_repo+" "+s.category).toLowerCase().includes(q)));
+  list.sort((a,b)=>sort==="category"?a.category.localeCompare(b.category,"id")||a.name.localeCompare(b.name):sort==="bytes"?b.bytes-a.bytes:a.name.localeCompare(b.name));
+  $("count").textContent=`Menampilkan ${list.length} dari ${SKILLS.length} skill`;
+  $("grid").innerHTML=list.map(s=>`<article class="card">
+    <h2>${esc(s.name)}</h2>
+    <div class="chips"><span class="chip cat">${esc(s.category)}</span>${s.subcategory?`<span class="chip">${esc(s.subcategory)}</span>`:""}<span class="chip">${esc(s.license)}</span></div>
+    <p>${esc(s.description)}</p>
+    <div class="meta">Sumber: ${s.source_url?`<a href="${esc(s.source_url)}" style="color:var(--accent)">${esc(s.source_repo)}</a>`:esc(s.source_repo)} · ${s.files} file · ${fmtKB(s.bytes)}<br>Status: ${esc(s.publish_status)}</div>
+    <div class="actions">
+      <a class="btn primary" href="${esc(s.repo_url)}" target="_blank" rel="noopener">Repository</a>
+      <button class="btn" data-clone="git clone ${esc(s.repo_url)}.git">Salin perintah pasang</button>
+    </div></article>`).join("")||`<p style="color:var(--muted)">Tidak ada skill yang cocok dengan filter.</p>`;
+  document.querySelectorAll("[data-clone]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.clone);b.textContent="Tersalin ✓"}catch(e){b.textContent=b.dataset.clone}setTimeout(()=>b.textContent="Salin perintah pasang",1800)});
+}
+["q","fcat","fstatus","fsource","sort"].forEach(id=>$(id).addEventListener("input",render));
+render();
+</script>
+</body>
+</html>
