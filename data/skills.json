@@ -2107,5 +2107,24 @@
   "group": "Kantor YT",
   "files": 1,
   "bytes": 2047
+ },
+ {
+  "name": "roblox-shorts",
+  "slug": "roblox-shorts",
+  "repo": "skill-roblox-shorts",
+  "repo_url": "https://github.com/NubiOmega-Lab/skill-roblox-shorts",
+  "description": "Membuat Shorts cerita vertikal karakter balok 3D gaya Roblox dari topik apa pun: menu 12 ide berskor, naskah hook-first 45-60 detik, kode cerita, dan video animasi 1080x1920 dengan lip sync, caption, dan suara lewat studio pendamping roblox-studio.html.",
+  "description_original": "Makes finished, high quality Roblox-style 3D story Shorts from any topic - a topic menu with recommended ideas (the user can pick one, several or all), a hook-first story script, a shot plan, and the animated vertical video with block characters, faces, lip sync, captions and sound, filmed by the free companion page roblox-studio.html.",
+  "category": "YouTube & Produksi Konten",
+  "subcategory": "Shorts cerita balok 3D",
+  "category_source": "final",
+  "license": "TIDAK ADA / belum jelas",
+  "publish_status": "TAHAN publik - privat saja / tautkan ke sumber",
+  "source_repo": "Pocket Theory (file kiriman Nuvio)",
+  "source_url": "",
+  "source_commit": "",
+  "group": "Pocket Theory",
+  "files": 6,
+  "bytes": 239340
  }
 ]

@@ -2,7 +2,7 @@
 
 **Nuvio Azka - Davians** — satu repository privat per skill, terkelompok berdasarkan kategori penggunaan.
 
-Total **111 skill** dalam **11 kategori**.
+Total **112 skill** dalam **11 kategori**.
 
 ## Animasi & Motion (9)
 
@@ -139,7 +139,7 @@ Total **111 skill** dalam **11 kategori**.
 - **[remotion-studio](https://github.com/NubiOmega-Lab/skill-remotion-studio)** — Menampilkan pratinjau video Remotion di Remotion Studio. · Lisensi: TIDAK ADA / source-available · Sumber: [remotion-dev/skills](https://github.com/remotion-dev/skills)
 - **[remotion-upgrade](https://github.com/NubiOmega-Lab/skill-remotion-upgrade)** — Memutakhirkan Remotion dan paket terkait ke versi terbaru. · Lisensi: TIDAK ADA / source-available · Sumber: [remotion-dev/skills](https://github.com/remotion-dev/skills)
 
-## YouTube & Produksi Konten (6)
+## YouTube & Produksi Konten (7)
 
 - **[kantor-ai-konteks](https://github.com/NubiOmega-Lab/skill-kantor-ai-konteks)** — Memulihkan dan memperbarui memori proyek Kantor AI lintas sesi chat; gunakan di awal sesi baru atau saat pemilik berkata lanjutkan. · Lisensi: Belum ditentukan Nuvio · Sumber: Kantor YT (milik Nuvio)
 - **[kantor-ai-listrik](https://github.com/NubiOmega-Lab/skill-kantor-ai-listrik)** — Menghitung dan menjelaskan biaya listrik PC lokal saat kantor AI menyala, termasuk riwayat harian dan bulanan. · Lisensi: Belum ditentukan Nuvio · Sumber: Kantor YT (milik Nuvio)
@@ -147,3 +147,4 @@ Total **111 skill** dalam **11 kategori**.
 - **[kebijakan-qa](https://github.com/NubiOmega-Lab/skill-kebijakan-qa)** — Memeriksa kebijakan monetisasi dan hak cipta YouTube, AdSense, dan Facebook/Meta sebelum konten diterbitkan. · Lisensi: Belum ditentukan Nuvio · Sumber: Kantor YT (milik Nuvio)
 - **[kreator-mentor](https://github.com/NubiOmega-Lab/skill-kreator-mentor)** — Mentor strategi dan keterampilan untuk kreator YouTube dan Facebook yang membangun channel dengan monetisasi bertahap. · Lisensi: Belum ditentukan Nuvio · Sumber: Kantor YT (milik Nuvio)
 - **[produksi-video](https://github.com/NubiOmega-Lab/skill-produksi-video)** — Alur produksi video dari naskah dan rekaman suara sampai siap unggah: papan cerita, caption, dan motion graphics. · Lisensi: Belum ditentukan Nuvio · Sumber: Kantor YT (milik Nuvio)
+- **[roblox-shorts](https://github.com/NubiOmega-Lab/skill-roblox-shorts)** — Membuat Shorts cerita vertikal karakter balok 3D gaya Roblox dari topik apa pun: menu 12 ide berskor, naskah hook-first 45-60 detik, kode cerita, dan video animasi 1080x1920 dengan lip sync, caption, dan suara lewat s… · Lisensi: TIDAK ADA / belum jelas · Sumber: Pocket Theory (file kiriman Nuvio)

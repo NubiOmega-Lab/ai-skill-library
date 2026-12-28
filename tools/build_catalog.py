@@ -106,7 +106,11 @@ def main():
                 "license": r["lisensi"].strip(),
                 "publish_status": r["status_publish"].strip(),
                 "source_repo": "Kantor YT (milik Nuvio)" if is_own else source,
-                "source_url": "" if is_own else f"https://github.com/{source}",
+                # URL GitHub hanya bila sumber berbentuk owner/repo;
+                # sumber non-GitHub (mis. file kiriman) tanpa tautan.
+                "source_url": (f"https://github.com/{source}"
+                               if not is_own and "/" in source
+                               and " " not in source else ""),
                 "source_commit": (r.get("commit_sumber") or "").strip(),
                 "group": r["grup"].strip(),
                 "files": int(r["jumlah_file"] or 0),

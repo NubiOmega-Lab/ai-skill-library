@@ -1,6 +1,6 @@
 # AI Skill Library
 
-Perpustakaan web untuk **111 skill AI agent** — **Nuvio Azka - Davians**.
+Perpustakaan web untuk **112 skill AI agent** — **Nuvio Azka - Davians**.
 Setiap skill punya repository privat sendiri (`skill-<slug>`) di akun
 [NubiOmega-Lab](https://github.com/NubiOmega-Lab); repo ini adalah katalognya:
 satu halaman web untuk mencari, memfilter berdasarkan kategori penggunaan,
@@ -29,7 +29,7 @@ kategori) dan [manifest.csv](manifest.csv) (data tabular + ukuran + commit sumbe
 ```text
 index.html                 # web library mandiri (data tertanam)
 KATALOG.md                 # katalog Markdown per kategori penggunaan
-manifest.csv               # manifest tabular 111 skill
+manifest.csv               # manifest tabular 112 skill
 data/skills.json           # data katalog terstruktur
 tools/index.template.html  # template halaman (jangan edit index.html langsung)
 tools/build_catalog.py     # generator katalog dari CSV audit + klasifikasi
@@ -62,7 +62,7 @@ ditandai `category_source: "sementara"` di `data/skills.json`.
   https://nubiomega-lab.github.io/ai-skill-library/
 - **Keputusan visibilitas (Nuvio, 17 Desember 2026):** repo katalog ini
   **publik khusus katalog** agar GitHub Pages bisa aktif di paket gratis,
-  sedangkan **111 repo skill tetap privat**. Katalog publik ini hanya memuat
+  sedangkan **112 repo skill tetap privat**. Katalog publik ini hanya memuat
   metadata skill (nama, deskripsi, kategori penggunaan, lisensi, sumber
   upstream, dan link repository) — **tidak ada isi `SKILL.md` atau script
   skill** di repo ini. Isi skill hanya ada di repo privat masing-masing,
